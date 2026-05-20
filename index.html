@@ -1,0 +1,451 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verde Parking | Postos de Combustível e Franquias</title>
+    
+    <!-- Tailwind CSS (via CDN para facilitar uso no GitHub Pages) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração de Cores Personalizadas -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#34d399',
+                            DEFAULT: '#10b981', // Verde principal
+                            dark: '#059669',
+                        },
+                        dark: '#111827'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Efeito de vidro (Glassmorphism) para o navbar e modais */
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+        }
+
+        .bg-hero {
+            background-image: linear-gradient(rgba(17, 24, 39, 0.8), rgba(17, 24, 39, 0.8)), url('https://images.unsplash.com/photo-1527018601619-a508a2be00cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- Navegação Superior -->
+    <nav class="fixed w-full z-50 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="ph-fill ph-gas-pump text-brand text-4xl mr-2"></i>
+                    <span class="font-bold text-2xl text-dark tracking-tight">Verde<span class="text-brand">Parking</span></span>
+                </div>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#sobre" class="text-gray-600 hover:text-brand font-medium transition-colors">Sobre Nós</a>
+                    <a href="#vantagens" class="text-gray-600 hover:text-brand font-medium transition-colors">Vantagens</a>
+                    <a href="#franquias" class="text-brand font-semibold hover:text-brand-dark transition-colors">Seja um Franqueado</a>
+                    
+                    <!-- Botão Área do Franqueado -->
+                    <button onclick="toggleModal('loginModal')" class="flex items-center bg-dark text-white px-5 py-2.5 rounded-full font-medium hover:bg-gray-800 transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        <i class="ph ph-user-circle text-xl mr-2"></i>
+                        Área do Franqueado
+                    </button>
+                </div>
+
+                <!-- Menu Mobile Botão -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-gray-600 hover:text-brand focus:outline-none">
+                        <i class="ph ph-list text-3xl" id="menuIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#sobre" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-gray-50">Sobre Nós</a>
+                <a href="#vantagens" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-brand hover:bg-gray-50">Vantagens</a>
+                <a href="#franquias" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded-md text-base font-bold text-brand hover:bg-green-50">Seja um Franqueado</a>
+                <button onclick="toggleModal('loginModal'); toggleMobileMenu()" class="w-full text-left flex items-center px-3 py-3 rounded-md text-base font-medium text-white bg-dark hover:bg-gray-800 mt-4">
+                    <i class="ph ph-user-circle text-xl mr-2"></i> Área do Franqueado
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-hero h-screen flex items-center justify-center pt-20">
+        <div class="text-center px-4 max-w-4xl mx-auto z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-brand/20 text-brand-light font-semibold text-sm mb-6 border border-brand/30">
+                Rede em Expansão
+            </span>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-white mb-6 leading-tight">
+                Abasteça com <span class="text-brand">Qualidade</span>,<br> Estacione com Segurança.
+            </h1>
+            <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-light">
+                Muito mais que um posto de combustível. Somos o seu ponto de parada inteligente, unindo conveniência, sustentabilidade e alta rentabilidade para investidores.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#franquias" class="bg-brand text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-brand-dark transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:shadow-[0_0_30px_rgba(16,185,129,0.6)] transform hover:-translate-y-1">
+                    Quero ser um Franqueado
+                </a>
+                <a href="#sobre" class="bg-white/10 text-white backdrop-blur-sm border border-white/20 px-8 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all">
+                    Conhecer a Rede
+                </a>
+            </div>
+        </div>
+        
+        <!-- Seta rolar para baixo -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#sobre" class="text-white/50 hover:text-white transition-colors">
+                <i class="ph ph-caret-down text-4xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Sobre / Diferenciais -->
+    <section id="sobre" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-brand uppercase tracking-wider mb-2">O Padrão Verde Parking</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-dark">Excelência em cada parada</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="w-16 h-16 bg-brand/10 text-brand rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph-fill ph-gas-pump text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">Combustível Certificado</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Garantimos a máxima pureza e rendimento para o seu veículo, com controle rigoroso de qualidade em todas as unidades.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="w-16 h-16 bg-brand/10 text-brand rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph-fill ph-coffee text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">Conveniência Premium</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Lojas modernas, climatizadas e com um mix completo de produtos para transformar sua pausa em um momento agradável.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-gray-50 rounded-2xl p-8 hover:shadow-xl transition-shadow border border-gray-100 group">
+                    <div class="w-16 h-16 bg-brand/10 text-brand rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="ph-fill ph-car-profile text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-dark mb-3">Estacionamento Seguro</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        Áreas amplas, monitoramento 24h e infraestrutura pensada para o conforto de motoristas de carros de passeio a veículos pesados.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Convite para Franquia (Destaque) -->
+    <section id="franquias" class="py-24 bg-dark relative overflow-hidden">
+        <!-- Elemento de fundo decorativo -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand opacity-10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-brand opacity-10 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2">
+                    <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+                        Construa seu futuro com a <span class="text-brand">Verde Parking</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+                        O mercado de combustíveis e serviços automotivos é um dos mais sólidos do Brasil. Ao se tornar um franqueado Verde Parking, você não começa do zero. Você ganha o peso de uma marca, know-how operacional e suporte contínuo para faturar alto.
+                    </p>
+                    
+                    <ul class="space-y-4 mb-10">
+                        <li class="flex items-center text-gray-200">
+                            <i class="ph-fill ph-check-circle text-brand text-xl mr-3"></i>
+                            Modelo de negócio testado e altamente lucrativo.
+                        </li>
+                        <li class="flex items-center text-gray-200">
+                            <i class="ph-fill ph-check-circle text-brand text-xl mr-3"></i>
+                            Suporte na escolha do ponto e projeto arquitetônico.
+                        </li>
+                        <li class="flex items-center text-gray-200">
+                            <i class="ph-fill ph-check-circle text-brand text-xl mr-3"></i>
+                            Treinamento completo para você e sua equipe.
+                        </li>
+                        <li class="flex items-center text-gray-200">
+                            <i class="ph-fill ph-check-circle text-brand text-xl mr-3"></i>
+                            Marketing integrado e tecnologia de gestão.
+                        </li>
+                    </ul>
+
+                    <a href="https://wa.me/5511960368169?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20como%20abrir%20uma%20franquia%20Verde%20Parking." target="_blank" class="inline-flex items-center bg-brand text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-brand-dark transition-all transform hover:-translate-y-1">
+                        <i class="ph-fill ph-whatsapp logo text-2xl mr-2"></i>
+                        Falar com um Consultor
+                    </a>
+                </div>
+                
+                <div class="lg:w-1/2 w-full">
+                    <div class="bg-white/5 p-8 rounded-3xl backdrop-blur-md border border-white/10 relative">
+                        <h3 class="text-2xl font-bold text-white mb-6">Receba nossa apresentação</h3>
+                        <form onsubmit="event.preventDefault(); alert('Solicitação enviada com sucesso! Nossa equipe entrará em contato.');" class="space-y-4">
+                            <div>
+                                <label class="block text-gray-300 text-sm font-medium mb-1">Nome Completo</label>
+                                <input type="text" required class="w-full bg-dark/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand" placeholder="Seu nome">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-sm font-medium mb-1">E-mail</label>
+                                <input type="email" required class="w-full bg-dark/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand" placeholder="seu@email.com">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-sm font-medium mb-1">Telefone / WhatsApp</label>
+                                <input type="tel" required class="w-full bg-dark/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand" placeholder="(11) 90000-0000">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 text-sm font-medium mb-1">Capital disponível para investimento</label>
+                                <select class="w-full bg-dark/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand">
+                                    <option value="" disabled selected>Selecione uma opção</option>
+                                    <option value="1">Até R$ 500.000</option>
+                                    <option value="2">R$ 500.000 a R$ 1.500.000</option>
+                                    <option value="3">Acima de R$ 1.500.000</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-white text-dark font-bold py-4 rounded-lg mt-4 hover:bg-gray-100 transition-colors">
+                                Quero receber o material
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contato -->
+    <footer class="bg-white border-t border-gray-200 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <!-- Brand Info -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center mb-4">
+                        <i class="ph-fill ph-gas-pump text-brand text-3xl mr-2"></i>
+                        <span class="font-bold text-xl text-dark">Verde<span class="text-brand">Parking</span></span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-4">
+                        Inovação, qualidade e segurança em cada abastecimento. Junte-se à rede que move o Brasil.
+                    </p>
+                    <!-- Dados Jurídicos e Sociais -->
+                    <div class="text-gray-400 text-sm space-y-1">
+                        <p class="font-mono">CNPJ: 62.276.357/0001.54</p>
+                    </div>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div>
+                    <h4 class="font-bold text-dark mb-4 uppercase text-sm tracking-wider">Institucional</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#sobre" class="text-gray-500 hover:text-brand transition-colors text-sm">Sobre a Empresa</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-brand transition-colors text-sm">Unidades</a></li>
+                        <li><a href="#vantagens" class="text-gray-500 hover:text-brand transition-colors text-sm">Serviços</a></li>
+                    </ul>
+                </div>
+
+                <!-- Franquias -->
+                <div>
+                    <h4 class="font-bold text-dark mb-4 uppercase text-sm tracking-wider">Negócios</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#franquias" class="text-brand font-medium hover:text-brand-dark transition-colors text-sm">Seja um Franqueado</a></li>
+                        <li><a href="javascript:void(0)" onclick="toggleModal('loginModal')" class="text-gray-500 hover:text-brand transition-colors text-sm">Portal do Franqueado</a></li>
+                        <li><a href="#" class="text-gray-500 hover:text-brand transition-colors text-sm">Fornecedores</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contato Direto -->
+                <div>
+                    <h4 class="font-bold text-dark mb-4 uppercase text-sm tracking-wider">Atendimento</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start text-sm text-gray-500">
+                            <i class="ph-fill ph-envelope-simple text-brand text-lg mr-2 mt-0.5"></i>
+                            <a href="mailto:verdeparking2005@outlook.com" class="hover:text-brand transition-colors break-all">verdeparking2005@outlook.com</a>
+                        </li>
+                        <li class="flex items-start text-sm text-gray-500">
+                            <i class="ph-fill ph-whatsapp-logo text-brand text-lg mr-2 mt-0.5"></i>
+                            <a href="https://wa.me/5511960368169" target="_blank" class="hover:text-brand transition-colors">(11) 96036-8169</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                    &copy; 2024 Verde Parking. Todos os direitos reservados.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-brand hover:text-white transition-all">
+                        <i class="ph-fill ph-instagram-logo text-xl"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-brand hover:text-white transition-all">
+                        <i class="ph-fill ph-facebook-logo text-xl"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-brand hover:text-white transition-all">
+                        <i class="ph-fill ph-linkedin-logo text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/5511960368169" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:shadow-2xl hover:scale-110 transition-all z-40 group flex items-center justify-center">
+        <i class="ph-fill ph-whatsapp-logo text-3xl"></i>
+        <!-- Tooltip -->
+        <span class="absolute right-16 bg-white text-gray-800 text-sm px-3 py-1.5 rounded-lg shadow-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none font-medium">
+            Fale conosco
+        </span>
+    </a>
+
+
+    <!-- MODAL: Área do Franqueado (Login) -->
+    <div id="loginModal" class="fixed inset-0 z-[100] hidden items-center justify-center">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-dark/60 backdrop-blur-sm transition-opacity" onclick="toggleModal('loginModal')"></div>
+        
+        <!-- Modal Content -->
+        <div class="relative bg-white w-full max-w-md mx-4 rounded-2xl shadow-2xl p-8 transform scale-95 transition-transform duration-300" id="modalContent">
+            
+            <button onclick="toggleModal('loginModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 focus:outline-none">
+                <i class="ph ph-x text-2xl"></i>
+            </button>
+
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-brand/10 text-brand rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="ph-fill ph-lock-key text-3xl"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-dark">Portal do Franqueado</h3>
+                <p class="text-gray-500 text-sm mt-1">Acesse o sistema de gestão da sua unidade</p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); alert('Demonstração: Sistema de login seria integrado aqui com o backend da franquia.');" class="space-y-5">
+                <div>
+                    <label class="block text-gray-700 text-sm font-medium mb-1">CNPJ da Unidade ou E-mail</label>
+                    <div class="relative">
+                        <i class="ph ph-identification-card absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl"></i>
+                        <input type="text" required class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-lg pl-10 pr-4 py-3 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors" placeholder="00.000.000/0000-00">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-gray-700 text-sm font-medium mb-1">Senha de Acesso</label>
+                    <div class="relative">
+                        <i class="ph ph-lock absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 text-xl"></i>
+                        <input type="password" required class="w-full bg-gray-50 border border-gray-300 text-gray-900 rounded-lg pl-10 pr-4 py-3 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand transition-colors" placeholder="••••••••">
+                    </div>
+                    <div class="text-right mt-1">
+                        <a href="#" class="text-sm text-brand hover:underline font-medium">Esqueceu a senha?</a>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-dark text-white font-bold py-3.5 rounded-lg mt-6 hover:bg-gray-800 transition-colors shadow-lg flex items-center justify-center">
+                    Entrar no Sistema
+                    <i class="ph ph-arrow-right ml-2 text-lg"></i>
+                </button>
+            </form>
+
+            <div class="mt-8 pt-6 border-t border-gray-100 text-center">
+                <p class="text-sm text-gray-500">
+                    Ainda não é franqueado? <br>
+                    <a href="#franquias" onclick="toggleModal('loginModal')" class="text-brand font-bold hover:underline">Conheça o modelo de negócio</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Scripts Interativos -->
+    <script>
+        // Lógica do Menu Mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.replace('ph-list', 'ph-x');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.replace('ph-x', 'ph-list');
+            }
+        }
+
+        // Lógica do Modal (Área do Franqueado)
+        function toggleModal(modalID) {
+            const modal = document.getElementById(modalID);
+            const content = document.getElementById('modalContent');
+            
+            if (modal.classList.contains('hidden')) {
+                // Abrir
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                setTimeout(() => {
+                    content.classList.remove('scale-95');
+                    content.classList.add('scale-100');
+                }, 10);
+                document.body.style.overflow = 'hidden'; // Evitar rolagem do site atrás do modal
+            } else {
+                // Fechar
+                content.classList.remove('scale-100');
+                content.classList.add('scale-95');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    document.body.style.overflow = 'auto'; // Restaurar rolagem
+                }, 150);
+            }
+        }
+
+        // Efeito do Navbar ao rolar a página
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('py-2', 'py-0');
+            } else {
+                navbar.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
+
+```
